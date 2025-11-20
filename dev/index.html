@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Home · FinitePosets.jl</title><meta name="title" content="Home · FinitePosets.jl"/><meta property="og:title" content="Home · FinitePosets.jl"/><meta property="twitter:title" content="Home · FinitePosets.jl"/><meta name="description" content="Documentation for FinitePosets.jl."/><meta property="og:description" content="Documentation for FinitePosets.jl."/><meta property="twitter:description" content="Documentation for FinitePosets.jl."/><meta property="og:url" content="https://jmichel7.github.io/FinitePosets.jl/"/><meta property="twitter:url" content="https://jmichel7.github.io/FinitePosets.jl/"/><link rel="canonical" href="https://jmichel7.github.io/FinitePosets.jl/"/><script data-outdated-warner src="assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.050/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="assets/documenter.js"></script><script src="search_index.js"></script><script src="siteinfo.js"></script><script src="../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href>FinitePosets.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li class="is-active"><a class="tocitem" href>Home</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li class="is-active"><a href>Home</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Home</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/jmichel7/FinitePosets.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/jmichel7/FinitePosets.jl/blob/main/docs/src/index.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="FinitePosets"><a class="docs-heading-anchor" href="#FinitePosets">FinitePosets</a><a id="FinitePosets-1"></a><a class="docs-heading-anchor-permalink" href="#FinitePosets" title="Permalink"></a></h1><p>Documentation for <a href="https://github.com/jmichel7/FinitePosets.jl">FinitePosets</a>.</p><ul></ul><article><details class="docstring" open="true"><summary id="FinitePosets.FinitePosets"><a class="docstring-binding" href="#FinitePosets.FinitePosets"><code>FinitePosets.FinitePosets</code></a> — <span class="docstring-category">Module</span></summary><div><p>This  package  deals  with  finite  posets.  It only depends on the package <code>Combinat</code>.</p><p>There are two types of posets. A &quot;canonical poset&quot; or <a href="#FinitePosets.CPoset"><code>CPoset</code></a> is a poset  <code>p</code>  on  <code>1:n</code>  where  <code>n=length(p)</code>.  A  <a href="#FinitePosets.Poset"><code>Poset</code></a>  is  on an arbitrary  list  of  elements  of  any  type. A <code>Poset</code> internally contains a  <code>CPoset</code>  which  works  on  the  indices  of the elements, which is more efficient  than working with the  elements themselves. For efficiency, many functions  on posets use the internal  <code>CPoset</code> by transforming their input to indices (and their output to elements).</p><p>A  <code>CPoset</code> <code>p</code> on <code>1:n</code> contains one of the following data:</p><ul><li><p><a href="#FinitePosets.hasse"><code>hasse(p)</code></a>:  a list representing  the Hasse diagram  of the poset: the <code>i</code>-th  entry is the list of elements of <code>1:n</code> which cover (are immediate  successors of) <code>i</code>, that  is the list of <code>j</code> such that <code>i&lt;j</code> and there is no <code>k</code> such that <code>i&lt;k&lt;j</code>.</p></li><li><p><a href="#FinitePosets.incidence"><code>incidence(p)</code></a>: the incidence matrix of the poset, a  boolean <code>n×n</code> matrix such that <code>incidence[i,j]==true</code> iff <code>i&lt;=j</code>. This is sometimes called the ζ-matrix of the poset.</p></li></ul><p>Some  computations work better on the  incidence matrix, and some others on the  Hasse diagram.  If needed  for a  computation and  missing, one of the above  data is computed from the other.  This may take some noticeable time for large posets.</p><p>There  are several ways of defining a  poset. One way is entering the Hasse diagram:</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset([[2,3],[4],[4],Int[]])
+1&lt;2,3&lt;4</code></pre><p>As  seen above,  <code>p</code> is  displayed as  a list  of covering  maximal chains; elements  which are equivalent for the poset (have the same cover and cover the same elements) are printed together separated by commas.</p><pre><code class="language-julia-repl hljs">julia&gt; length(p) # the number of elements of `p`
+4
+
+julia&gt; incidence(p)
+4×4 Matrix{Bool}:
+ 1  1  1  1
+ 0  1  0  1
+ 0  0  1  1
+ 0  0  0  1
+
+julia&gt; linear_extension(p) # a total order compatible with p
+4-element Vector{Int64}:
+ 1
+ 2
+ 3
+ 4</code></pre><p>A <code>Poset</code> can be constructed from a <code>CPoset</code> and a list of elements</p><pre><code class="language-julia-repl hljs">julia&gt; P=Poset(p,[:a,:b,:c,:d])
+a&lt;b,c&lt;d
+
+julia&gt; P.C # the CPoset attached to P
+1&lt;2,3&lt;4</code></pre><p>A  convenient  constructor  for  <code>Poset</code>s  takes  a  function  representing <code>isless</code>  for the poset and  the list of elements  and constructs the poset from  the incidence matrix, computed by  applying the function to each pair of  elements. For <code>isless</code> one can  give either a function implementing <code>&lt;</code> or a function implementing <code>≤</code> (it is <code>and</code>-ed with <code>!=</code> in any case).</p><pre><code class="language-julia-repl hljs">julia&gt; l=vec(collect(Iterators.product(1:2,1:2)))
+4-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+ (2, 1)
+ (1, 2)
+ (2, 2)
+
+julia&gt; P=Poset((x,y)-&gt;all(map(&lt;=,x,y)),l)
+(1, 1)&lt;(2, 1),(1, 2)&lt;(2, 2)
+
+julia&gt; eltype(P) # the type of the elements of P
+Tuple{Int64, Int64}
+
+julia&gt; summary(P) # useful for posets too big to display
+&quot;Poset{Tuple{Int64, Int64}} of length 4&quot;</code></pre><p>A  <code>CPoset</code> can also  be constructed from  an incidence matrix  so the last example could also be entered as</p><pre><code class="language-julia-repl hljs">julia&gt; P=Poset(CPoset([all(map(&lt;=,x,y)) for x in l, y in l]),l)
+(1, 1)&lt;(2, 1),(1, 2)&lt;(2, 2)</code></pre><p>Flexibility  on  printing  a  <code>Poset</code>  is  obtained by setting the function <code>show_element</code>  which takes as arguments an  <code>IO</code>, the poset, and the index of the element to print:</p><pre><code class="language-julia-repl hljs">julia&gt; P.show_element=(io,p,n)-&gt;join(io,p.elements[n],&quot;.&quot;);
+
+julia&gt; P
+1.1&lt;2.1,1.2&lt;2.2
+
+julia&gt; delete!(P,:show_element); # back to default</code></pre><p>The above fancy printing applies only when printing at the REPL or in pluto or  Jupyter. The default printing  gives a form which  can be input back in Julia</p><pre><code class="language-julia-rep1 hljs">julia&gt; print(P)  # by default prints the Hasse diagram
+Poset(CPoset([[2, 3], [4], [4], Int64[]]),[(1, 1), (2, 1), (1, 2), (2, 2)])</code></pre><p>A  poset  can  also  be  specified  by  a  list  of tuples specifying order relations. The transitive closure of these relations is computed, resulting in an incidence matrix from which the poset is constructed. The elements of the poset, if not specified separately, are all the elements that appear in the tuples.</p><pre><code class="language-julia-repl hljs">julia&gt; Poset([(:a,:b),(:c,:d)])
+a&lt;b
+c&lt;d
+
+julia&gt; CPoset([(1,3),(2,5)]) # the CPoset is on 1:maximum(entries)
+4
+1&lt;3
+2&lt;5</code></pre><p>To get the order relation <code>≤</code> or <code>&lt;</code> of the poset <code>p</code> between elements <code>i</code> and <code>j</code> just call <code>≤(p,i,j)</code> or <code>&lt;(p,i,j)</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; ≤(P,(1,1),(2,1))
+true
+
+julia&gt; ≤(P.C,1,2) # the same
+true</code></pre><p>Intervals in a poset can be computed with strict or not bounds.</p><pre><code class="language-julia-repl hljs">julia&gt; interval(P,≤,(1,2)) # elements below (1,2)
+2-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+ (1, 2)
+
+julia&gt; interval(P,≥,(1,2)) # elements above (1,2)
+2-element Vector{Tuple{Int64, Int64}}:
+ (1, 2)
+ (2, 2)
+
+julia&gt; interval(P,&lt;,(1,2)) # elements strictly below (1,2)
+1-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+
+julia&gt; interval(P,≥,(2,1),≤,(2,2)) # elements between (2,1) and (2,2)
+2-element Vector{Tuple{Int64, Int64}}:
+ (2, 1)
+ (2, 2)
+
+julia&gt; interval(P,&gt;,(1,1),&lt;,(2,2)) # elements strictly between
+2-element Vector{Tuple{Int64, Int64}}:
+ (2, 1)
+ (1, 2)
+julia&gt; interval(P.C,&gt;,1,&lt;,4) # in terms of indices
+2-element Vector{Int64}:
+ 2
+ 3</code></pre><p>A sample of other functions available on posets:</p><pre><code class="language-julia-repl hljs">julia&gt; maximal_chains(P)
+2-element Vector{Vector{Tuple{Int64, Int64}}}:
+ [(1, 1), (2, 1), (2, 2)]
+ [(1, 1), (1, 2), (2, 2)]
+
+julia&gt; height(P) # the length of a maximal chain
+3
+
+julia&gt; moebius_matrix(P)
+4×4 Matrix{Int64}:
+ 1  -1  -1   1
+ 0   1   0  -1
+ 0   0   1  -1
+ 0   0   0   1
+
+julia&gt; minima(P)
+1-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+
+julia&gt; maxima(P)
+1-element Vector{Tuple{Int64, Int64}}:
+ (2, 2)
+
+julia&gt; Q=CPoset(:chain,3)
+1&lt;2&lt;3
+
+julia&gt; P1=Poset(Q) # transformed to a Poset with elements 1:3
+1&lt;2&lt;3
+
+julia&gt; P⊕ P1 # the ordinal sum
+(1, 1)&lt;(2, 1),(1, 2)&lt;(2, 2)&lt;1&lt;2&lt;3
+
+julia&gt; P1*P1
+(1, 1)&lt;(2, 1)&lt;(3, 1)&lt;(3, 2)&lt;(3, 3)
+(1, 1)&lt;(1, 2)&lt;(2, 2)&lt;(3, 2)
+(2, 1)&lt;(2, 2)
+(1, 2)&lt;(1, 3)&lt;(2, 3)&lt;(3, 3)
+(2, 2)&lt;(2, 3)
+
+julia&gt; P1⊗ P1 # the ordinal product
+(1, 1)&lt;(1, 2)&lt;(1, 3)&lt;(2, 1)&lt;(2, 2)&lt;(2, 3)&lt;(3, 1)&lt;(3, 2)&lt;(3, 3)</code></pre><p>Finally <a href="#FinitePosets.showpic"><code>showpic</code></a><code>(p)</code> where <code>p</code> is a <code>CPoset</code> or a <code>Poset</code> gives a graphical  display  of  the  poset  provided  you have the command <code>dot</code> of <code>graphviz</code>  installed.  It  then  uses  the  xdg &quot;open&quot; command to open the resulting  <code>.png</code> file. This works on Linux and  MacOs but I did not try it on Windows.</p><p>see the on-line help on <a href="#FinitePosets.:⊕"><code>⊕</code></a>, <a href="#FinitePosets.:⊗"><code>⊗</code></a>, <a href="#Base.:+-Tuple{CPoset, CPoset}"><code>+</code></a>, <a href="#Base.:*-Tuple{CPoset, CPoset}"><code>*</code></a>, <a href="#FinitePosets.chains"><code>chains</code></a>, <a href="#FinitePosets.chainpoly"><code>chainpoly</code></a>, <a href="#FinitePosets.covering_chains"><code>covering_chains</code></a>, <a href="#FinitePosets.coxeter_matrix"><code>coxeter_matrix</code></a>, <a href="#FinitePosets.dual"><code>dual</code></a>, <a href="#FinitePosets.hasse"><code>hasse</code></a>, <a href="#FinitePosets.height"><code>height</code></a>, <a href="#FinitePosets.incidence"><code>incidence</code></a>, <a href="#FinitePosets.induced"><code>induced</code></a>, <a href="#FinitePosets.interval"><code>interval</code></a>, <a href="#FinitePosets.is_join_semilattice"><code>is_join_semilattice</code></a>, <a href="#FinitePosets.is_meet_semilattice"><code>is_meet_semilattice</code></a>, <a href="#FinitePosets.linear_extension"><code>linear_extension</code></a>, <a href="#FinitePosets.linear_extensions"><code>linear_extensions</code></a>, <a href="#FinitePosets.nlinear_extensions"><code>nlinear_extensions</code></a>, <a href="#FinitePosets.rand_linear_extension"><code>rand_linear_extension</code></a>, <a href="#FinitePosets.is_linear_extension"><code>is_linear_extension</code></a>, <a href="#FinitePosets.maxima"><code>maxima</code></a>, <a href="#FinitePosets.maximal_chains"><code>maximal_chains</code></a>, <a href="#FinitePosets.antichains"><code>antichains</code></a>, <a href="#FinitePosets.minima"><code>minima</code></a>, <a href="#Combinat.moebius"><code>moebius</code></a>, <a href="#FinitePosets.moebius_matrix"><code>moebius_matrix</code></a>, <a href="#FinitePosets.partition"><code>partition</code></a>, <a href="#FinitePosets.showpic"><code>showpic</code></a>, <a href="#FinitePosets.transitive_closure"><code>transitive_closure</code></a> for more information</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1-L244">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.Poset"><a class="docstring-binding" href="#FinitePosets.Poset"><code>FinitePosets.Poset</code></a> — <span class="docstring-category">Type</span></summary><div><p><code>Poset(p::CPoset,e::AbstractVector=1:length(p))</code></p><p>creates a <code>Poset</code> with order specified by <code>p</code> and elements <code>e</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; Poset(CPoset([[2,3],[4],[4],Int[]]),[:a,:b,:c,:d])
+a&lt;b,c&lt;d</code></pre><p>with no second argument transforms a <code>CPoset</code> into a <code>Poset</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L378-L387">source</a></div><div><p><code>Poset(f::Function,e::AbstractVector)</code></p><p>creates a <code>Poset</code> with elements <code>e</code> and order between two elements given by function <code>f</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; Poset((x,y)-&gt;all(x.≤y),vec(collect(Iterators.product(1:2,1:3))))
+(1, 1)&lt;(2, 1)&lt;(2, 2)&lt;(2, 3)
+(1, 1)&lt;(1, 2)&lt;(2, 2)
+(1, 2)&lt;(1, 3)&lt;(2, 3)</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L435-L446">source</a></div><div><p><code>Poset(covers::Vector{Tuple{T,T}}) where T</code></p><p>creates a poset representing the transitive closure of the given relations. The  poset is on the elements which appear in the relations.</p><pre><code class="language-julia-repl hljs">julia&gt; Poset([(:a,:b),(:d,:c)])
+a&lt;b
+d&lt;c</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L486-L496">source</a></div><div><ul><li><code>Poset(:chain,e)</code>  a chain with elements <code>e</code></li><li><code>Poset(:antichain,e)</code>  an antichain with elements <code>e</code></li><li><code>Poset(:powerset,n::Integer)</code>  the powerset of the set <code>1:n</code> with inclusion</li></ul><pre><code class="language-julia-repl hljs">julia&gt; p=Poset(:powerset,3);p.show_element=(io,p,n)-&gt;join(io,p.elements[n]);
+
+julia&gt; p
+&lt;1&lt;12&lt;123
+&lt;2&lt;12
+&lt;3&lt;13&lt;123
+1&lt;13
+2&lt;23&lt;123
+3&lt;23</code></pre><ul><li><code>Poset(:powerset,e)</code>  the powerset of the set <code>e</code> with inclusion</li><li><code>Poset(:partitionsdominance,n)</code>  the poset of partitions of <code>n</code> with dominance order</li></ul><pre><code class="language-julia-repl hljs">julia&gt; Poset(:partitionsdominance,5)
+[1, 1, 1, 1, 1]&lt;[2, 1, 1, 1]&lt;[2, 2, 1]&lt;[3, 1, 1]&lt;[3, 2]&lt;[4, 1]&lt;[5]</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L512-L533">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.CPoset"><a class="docstring-binding" href="#FinitePosets.CPoset"><code>FinitePosets.CPoset</code></a> — <span class="docstring-category">Type</span></summary><div><p><code>CPoset(m::Matrix{Bool})</code></p><p>Creates a poset from an incidence matrix <code>m</code>, that is <code>m[i,j]==true</code> if and only if <code>i≤j</code> in the poset,</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset(Bool[1 1 1 1 1;0 1 0 1 1;0 0 1 1 1;0 0 0 1 0;0 0 0 0 1])
+1&lt;2,3&lt;4,5</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L408-L418">source</a></div><div><p><code>CPoset(h::Vector{&lt;:Vector{&lt;:Integer}})</code></p><p>Creates a poset from a Hasse diagram given as a <code>Vector</code> whose <code>i</code>-th entry is  the  list  of  indices  which  are immediate successors (covers) of the <code>i</code>-th  element, that is <code>h[i]</code>  is the list of  <code>j</code> such that <code>i&lt;j</code> in the poset and such that there is no <code>k</code> such that <code>i&lt;k&lt;j</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset([[2,3],[4,5],[4,5],Int[],Int[]])
+1&lt;2,3&lt;4,5</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L421-L432">source</a></div><div><p><code>CPoset(f::Function,n::integer)</code></p><p>creates the <code>Poset</code> on <code>1:n</code> with order given by function <code>f</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset((x,y)-&gt;y%x==0,8)  # the divisibility poset
+1&lt;5,7
+1&lt;2&lt;4&lt;8
+1&lt;3&lt;6
+2&lt;6</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L450-L461">source</a></div><div><p><code>CPoset(covers::Vector{Tuple{Int,Int}})</code></p><p>creates a poset representing the transitive closure of the given relations. The  poset is on <code>1:n</code> where <code>n</code> is the maximum number which appears in the relations.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset([(6,2),(5,1)])
+3,4
+5&lt;1
+6&lt;2</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L464-L476">source</a></div><div><ul><li><code>CPoset(:chain,n)</code>  a chain on <code>1:n</code></li><li><code>CPoset(:antichain,n)</code>  an antichain on <code>1:n</code></li><li><code>CPoset(:diamond,n)</code>  a diamond poset on <code>1:n</code></li><li><code>CPoset(:pentagon)</code>  the pentagon poset</li></ul><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L503-L508">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.hasse"><a class="docstring-binding" href="#FinitePosets.hasse"><code>FinitePosets.hasse</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>hasse(m::Matrix{Bool})</code> Given  an  incidence  matrix  for  a  poset returns the corresponding Hasse diagram.</p><pre><code class="language-julia-repl hljs">julia&gt; m=incidence(CPoset(:diamond,5))
+5×5 Matrix{Bool}:
+ 1  1  1  1  1
+ 0  1  0  0  1
+ 0  0  1  0  1
+ 0  0  0  1  1
+ 0  0  0  0  1
+
+julia&gt; hasse(m)
+5-element Vector{Vector{Int64}}:
+ [2, 3, 4]
+ [5]
+ [5]
+ [5]
+ []</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L319-L340">source</a></div><div><p><code>hasse(P::CPoset)</code></p><p>the Hasse diagram of <code>P</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;j%i==0,5)
+1&lt;3,5
+1&lt;2&lt;4
+
+julia&gt; hasse(p)
+5-element Vector{Vector{Int64}}:
+ [2, 3, 5]
+ [4]
+ []
+ []
+ []</code></pre><p><code>hasse(P::Poset)</code> returns <code>hasse(P.C)</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L728-L747">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.incidence"><a class="docstring-binding" href="#FinitePosets.incidence"><code>FinitePosets.incidence</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>incidence(P::CPoset)</code></p><p>returns the incidence matrix (also called the ζ matrix) of <code>P</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset([i==6 ? Int[] : [i+1] for i in 1:6])
+1&lt;2&lt;3&lt;4&lt;5&lt;6
+
+julia&gt; incidence(p)
+6×6 Matrix{Bool}:
+ 1  1  1  1  1  1
+ 0  1  1  1  1  1
+ 0  0  1  1  1  1
+ 0  0  0  1  1  1
+ 0  0  0  0  1  1
+ 0  0  0  0  0  1</code></pre><p><code>incidence(P::Poset)</code> returns <code>incidence(P.C)</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L754-L773">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.transitive_closure"><a class="docstring-binding" href="#FinitePosets.transitive_closure"><code>FinitePosets.transitive_closure</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>transitive_closure(M)</code> <code>transitive_closure!(M)</code></p><p><code>M</code>   should  be   a  square   boolean  matrix   representing  a  relation; <code>transitive_closure</code>  returns a boolean  matrix representing the transitive closure  of  this  relation;  <code>transitive_closure!</code>  modifies <code>M</code> in place, doing   no  allocations.  The   transitive  closure  is   computed  by  the Floyd-Warshall algorithm, which is quite fast even for large matrices.</p><pre><code class="language-julia-repl hljs">julia&gt; m=[j-i in [0,1] for i in 1:5, j in 1:5]
+5×5 Matrix{Bool}:
+ 1  1  0  0  0
+ 0  1  1  0  0
+ 0  0  1  1  0
+ 0  0  0  1  1
+ 0  0  0  0  1
+
+julia&gt; transitive_closure(m)
+5×5 Matrix{Bool}:
+ 1  1  1  1  1
+ 0  1  1  1  1
+ 0  0  1  1  1
+ 0  0  0  1  1
+ 0  0  0  0  1</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L280-L307">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.linear_extension"><a class="docstring-binding" href="#FinitePosets.linear_extension"><code>FinitePosets.linear_extension</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>linear_extension(P::CPoset)</code></p><p>returns a linear extension of the <code>CPoset</code>, that is a vector <code>l</code> containing a permutation of the integers <code>1:length(P)</code> such that if <code>i&lt;j</code> in <code>P</code> (that is  <code>incidence(P)[i,j]</code> is <code>true</code>), then <code>i</code> is  before <code>j</code> in <code>l</code>. This is also called a topological sort of <code>P</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;j%i==0,6) # divisibility poset on 1:6
+1&lt;5
+1&lt;2&lt;4
+1&lt;3&lt;6
+2&lt;6
+
+julia&gt; linear_extension(p)
+6-element Vector{Int64}:
+ 1
+ 2
+ 3
+ 5
+ 4
+ 6</code></pre><p><code>linear_extension(P::Poset)</code> returns a linear extension of <code>P.C</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L574-L599">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.linear_extensions"><a class="docstring-binding" href="#FinitePosets.linear_extensions"><code>FinitePosets.linear_extensions</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>linear_extensions(P::CPoset)</code></p><p>returns all linear extensions of the <code>CPoset</code> (see linear_extension)</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;j%i==0,4) # divisibility poset on 1:4
+1&lt;3
+1&lt;2&lt;4
+
+julia&gt; linear_extensions(p)
+3-element Vector{Vector{Int64}}:
+ [1, 2, 3, 4]
+ [1, 2, 4, 3]
+ [1, 3, 2, 4]</code></pre><p><code>linear_extensions(P::Poset)</code> returns the linear extensions of <code>p.C</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L699-L716">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.nlinear_extensions"><a class="docstring-binding" href="#FinitePosets.nlinear_extensions"><code>FinitePosets.nlinear_extensions</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>nlinear_extensions(P;lim=10^7)</code>  where  <code>P</code>  is  a  <code>Poset</code>  or a <code>CPoset</code> returns  the number of linear extensions of  <code>P</code>. It gives an error if this number  is <code>&gt;lim</code> (the default of 10^7 is attained in a few seconds).</p><pre><code class="language-julia-repl hljs">julia&gt; nlinear_extensions(CPoset(:antichain,10))
+3628800</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L688-L696">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.rand_linear_extension"><a class="docstring-binding" href="#FinitePosets.rand_linear_extension"><code>FinitePosets.rand_linear_extension</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>rand_linear_extension(P)</code>  where <code>P</code> is a <code>Poset</code> or a <code>CPoset</code> returns a random linear extension of <code>P</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L650-L653">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.is_linear_extension"><a class="docstring-binding" href="#FinitePosets.is_linear_extension"><code>FinitePosets.is_linear_extension</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>is_linear_extension(P,l)</code> whether <code>l</code> is a linear extension of the <code>Poset</code> or <code>CPoset</code> <code>P</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L719-L722">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.dual"><a class="docstring-binding" href="#FinitePosets.dual"><code>FinitePosets.dual</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>dual(P)</code></p><p>the dual poset to the <code>Poset</code> or <code>CPoset</code> (the order relation is reversed).</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;i%4&lt;j%4,8)
+4,8&lt;1,5&lt;2,6&lt;3,7
+
+julia&gt; dual(p)
+3,7&lt;2,6&lt;1,5&lt;4,8</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L954-L966">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.partition"><a class="docstring-binding" href="#FinitePosets.partition"><code>FinitePosets.partition</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>partition(P::CPoset)</code></p><p>returns  the partition of <code>1:length(P)</code> induced by the equivalence relation associated  to  <code>P</code>;  that  is,  <code>i</code>  and  <code>j</code>  are in the same part of the partition  if the <code>k</code> such that <code>i&lt;k</code> and <code>j&lt;k</code> are the same as well as the <code>k</code> such that <code>k&lt;i</code> and <code>k&lt;j</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset([i==j || i%4&lt;j%4 for i in 1:8, j in 1:8])
+4,8&lt;1,5&lt;2,6&lt;3,7
+
+julia&gt; partition(p)
+4-element Vector{Vector{Int64}}:
+ [4, 8]
+ [2, 6]
+ [3, 7]
+ [1, 5]</code></pre><p><code>partition(P::Poset)</code> returns <code>partition(P.C)</code></p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L976-L996">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.induced"><a class="docstring-binding" href="#FinitePosets.induced"><code>FinitePosets.induced</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>induced(P,S)</code></p><p>returns the subposet induced by <code>P</code> on <code>S</code>, a sublist of <code>P.elements</code> if <code>P isa  Poset</code> or a subset  of <code>1:length(P)</code> if <code>P  isa CPoset</code>. Note that the sublist  <code>S</code> does not have to be in the same order as <code>P.elements</code>, so this can be just used to renumber the elements of <code>P</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;i%4&lt;j%4,8)
+4,8&lt;1,5&lt;2,6&lt;3,7
+
+julia&gt; induced(p,2:6) # indices are renumbered
+3&lt;4&lt;1,5&lt;2
+
+julia&gt; induced(Poset(p),2:6) # elements are kept
+4&lt;5&lt;2,6&lt;3</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1007-L1025">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.is_join_semilattice"><a class="docstring-binding" href="#FinitePosets.is_join_semilattice"><code>FinitePosets.is_join_semilattice</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>is_join_semilattice(P::CPoset)</code> where <code>P</code> is a <code>Poset</code> or <code>CPoset</code></p><p>returns  <code>true</code> iff <code>P</code> is a join  semilattice, that is any two elements of <code>P</code> have a unique smallest upper bound; returns <code>false</code> otherwise.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;j%i==0,8)
+1&lt;5,7
+1&lt;2&lt;4&lt;8
+1&lt;3&lt;6
+2&lt;6
+
+julia&gt; is_join_semilattice(p)
+false</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1074-L1089">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.is_meet_semilattice"><a class="docstring-binding" href="#FinitePosets.is_meet_semilattice"><code>FinitePosets.is_meet_semilattice</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>is_meet_semilattice(P)</code> where <code>P</code> is a <code>Poset</code> or <code>CPoset</code></p><p>returns  <code>true</code> iff <code>P</code> is a meet  semilattice, that is any two elements of <code>P</code> have a unique highest lower bound; returns <code>false</code> otherwise.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;j%i==0,8)
+1&lt;5,7
+1&lt;2&lt;4&lt;8
+1&lt;3&lt;6
+2&lt;6
+
+julia&gt; is_meet_semilattice(p)
+true</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1092-L1107">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.maxima"><a class="docstring-binding" href="#FinitePosets.maxima"><code>FinitePosets.maxima</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>maxima(P)</code> the maximal elements of the <code>Poset</code> or <code>CPoset</code></p><p><code>maxima(P,E)</code> the maximal elements of the subset <code>E</code> of elements of <code>P</code></p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset([[3],[3],[4,5],Int[],Int[]])
+1,2&lt;3&lt;4,5
+
+julia&gt; maxima(p)
+2-element Vector{Int64}:
+ 4
+ 5
+
+julia&gt; maxima(p,1:3)
+1-element Vector{Int64}:
+ 3</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1213-L1232">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.minima"><a class="docstring-binding" href="#FinitePosets.minima"><code>FinitePosets.minima</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>minima(P)</code> the minimal elements of the <code>Poset</code> or <code>CPoset</code></p><p><code>minima(P,E)</code> the minimal elements of the subset <code>E</code> of elements of <code>P</code></p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset([[3],[3],[4,5],Int[],Int[]])
+1,2&lt;3&lt;4,5
+
+julia&gt; minima(p)
+2-element Vector{Int64}:
+ 1
+ 2
+
+julia&gt; minima(p,3:5)
+1-element Vector{Int64}:
+ 3</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1186-L1205">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.covering_chains"><a class="docstring-binding" href="#FinitePosets.covering_chains"><code>FinitePosets.covering_chains</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>covering_chains(P::CPoset)</code></p><p>A (greedy: the first is longest possible) list of covering chains for P.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L924-L928">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.interval"><a class="docstring-binding" href="#FinitePosets.interval"><code>FinitePosets.interval</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>interval(P,f::Function,a)</code> <code>interval(P,f::Function,a,g::Function,b)</code></p><p>returns  an interval in the <code>Poset</code> or  <code>CPoset</code> given by <code>P</code>. The function <code>f</code> must be one of the comparison functions <code>≤, &lt;, ≥, &gt;</code>. In the first form it returns the interval above <code>a</code> or below <code>a</code>, depending on the comparison function;  <code>a</code> may be an element of <code>P</code>, or a vector of elements of <code>P</code>; in the  latter case, the order ideal of  elements below (or above) any element of  <code>a</code> is returned. In the second  form it returns the intersection of the intervals <code>interval(P,f,a)</code> and <code>interval(P,g,b)</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; l=vec(collect(Iterators.product(1:2,1:2)))
+4-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+ (2, 1)
+ (1, 2)
+ (2, 2)
+
+julia&gt; P=Poset((x,y)-&gt;all(map(&lt;=,x,y)),l)
+(1, 1)&lt;(2, 1),(1, 2)&lt;(2, 2)
+
+julia&gt; interval(P,≤,(1,2)) # elements below (1,2)
+2-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+ (1, 2)
+
+julia&gt; interval(P,≥,(1,2)) # elements above (1,2)
+2-element Vector{Tuple{Int64, Int64}}:
+ (1, 2)
+ (2, 2)
+
+julia&gt; interval(P,&lt;,(1,2)) # elements strictly below (1,2)
+1-element Vector{Tuple{Int64, Int64}}:
+ (1, 1)
+
+julia&gt; interval(P,≥,(2,1),≤,(2,2)) # elements between (2,1) and (2,2)
+2-element Vector{Tuple{Int64, Int64}}:
+ (2, 1)
+ (2, 2)
+
+julia&gt; interval(P,&gt;,(1,1),&lt;,(2,2)) # elements strictly between
+2-element Vector{Tuple{Int64, Int64}}:
+ (2, 1)
+ (1, 2)
+julia&gt; interval(P.C,&gt;,1,&lt;,4) # in terms of indices
+2-element Vector{Int64}:
+ 2
+ 3</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1245-L1295">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.maximal_chains"><a class="docstring-binding" href="#FinitePosets.maximal_chains"><code>FinitePosets.maximal_chains</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>maximal_chains(P)</code> the maximal chains of the <code>Poset</code> or <code>CPoset</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; p=Poset([(:a,:b),(:a,:c),(:b,:d),(:c,:d)])
+a&lt;b,c&lt;d
+
+julia&gt; maximal_chains(p)
+2-element Vector{Vector{Symbol}}:
+ [:a, :b, :d]
+ [:a, :c, :d]
+
+julia&gt; maximal_chains(p.C)
+2-element Vector{Vector{Int64}}:
+ [1, 2, 4]
+ [1, 3, 4]</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1329-L1345">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.chains"><a class="docstring-binding" href="#FinitePosets.chains"><code>FinitePosets.chains</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>chains(P)</code> the chains of the <code>Poset</code> or <code>CPoset</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; chains(CPoset(:chain,3))
+8-element Vector{Vector{Int64}}:
+ []
+ [1]
+ [2]
+ [3]
+ [1, 2]
+ [1, 3]
+ [2, 3]
+ [1, 2, 3]</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1368-L1382">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.antichains"><a class="docstring-binding" href="#FinitePosets.antichains"><code>FinitePosets.antichains</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>antichains(p::CPoset)</code> computes the antichains of <code>p</code></p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;j%i==0,4)
+1&lt;3
+1&lt;2&lt;4
+
+julia&gt; FinitePosets.antichains(p)
+7-element Vector{Vector{Int64}}:
+ []
+ [1]
+ [2]
+ [3]
+ [4]
+ [2, 3]
+ [3, 4]</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1464-L1482">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.height"><a class="docstring-binding" href="#FinitePosets.height"><code>FinitePosets.height</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>height(P)</code>  the height of the <code>Poset</code> or <code>CPoset</code> (the longest length of a chain).</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1409-L1412">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.chainpoly"><a class="docstring-binding" href="#FinitePosets.chainpoly"><code>FinitePosets.chainpoly</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>chainspoly(P)</code> the chain polynomial of the <code>Poset</code> or <code>CPoset</code>, returned as the list of its coefficients.</p><pre><code class="language-julia-repl hljs">julia&gt; chainpoly(Poset(:powerset,3))
+5-element Vector{Int64}:
+  1
+  8
+ 19
+ 18
+  6</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1389-L1401">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.ranking"><a class="docstring-binding" href="#FinitePosets.ranking"><code>FinitePosets.ranking</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>ranking(P)</code></p><p>here <code>P</code> is a <code>Poset</code> or a <code>CPoset</code>. A poset is ranked if the recipe</p><p><code>ρ(x)=0</code> if <code>x∈minima(P)</code>, <code>ρ(y)=ρ(x)+1</code> if <code>y</code> is an immediate successor of <code>x</code></p><p>gives a well-defined function <code>ρ</code>. Then <code>ρ</code> is called a ranking of <code>P</code>. The function  <code>ranking</code> returns the  vector of <code>ρ(x)</code>  for <code>x</code> running over the elements of <code>P</code> if <code>P</code> has a ranking, and <code>nothing</code> otherwise.</p><p>A  poset  <code>P</code>  is  graded  if  all  maximal chains have the same length, or equivalently <code>P</code> is ranked and <code>allequal(ranking(P)[maxima(P)])</code>.</p><pre><code class="language-julia-repl hljs">julia&gt; ranking(Poset(:partitionsdominance,6))
+11-element Vector{Int64}:
+ 0
+ 1
+ 2
+ 3
+ 3
+ 4
+ 5
+ 5
+ 6
+ 7
+ 8
+
+julia&gt; ranking(Poset(:partitionsdominance,7)) # not ranked
+</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1415-L1446">source</a></div></details></article><article><details class="docstring" open="true"><summary id="Combinat.moebius"><a class="docstring-binding" href="#Combinat.moebius"><code>Combinat.moebius</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>moebius(P::CPoset,y=first(maxima(P)))</code></p><p>the vector of values <code>μ(x,y)</code> of the Moebius function of <code>P</code> for <code>x</code> varying. Here is an example giving the ususal Moebius function on integers.</p><pre><code class="language-julia-repl hljs">julia&gt; p=CPoset((i,j)-&gt;i%j==0,8)
+5,7&lt;1
+6&lt;2&lt;1
+6&lt;3&lt;1
+8&lt;4&lt;2
+
+julia&gt; moebius(p)
+8-element Vector{Int64}:
+  1
+ -1
+ -1
+  0
+ -1
+  1
+ -1
+  0</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1110-L1133">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.moebius_matrix"><a class="docstring-binding" href="#FinitePosets.moebius_matrix"><code>FinitePosets.moebius_matrix</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>moebius_matrix(P::CPoset)</code> the  matrix  of  the  Moebius  function  <code>μ(x,y)</code>  (the inverse of the ζ or incidence matrix)</p><pre><code class="language-julia-repl hljs">julia&gt; moebius_matrix(CPoset(:diamond,5))
+5×5 Matrix{Int64}:
+ 1  -1  -1  -1   2
+ 0   1   0   0  -1
+ 0   0   1   0  -1
+ 0   0   0   1  -1
+ 0   0   0   0   1</code></pre><p><code>moebius_matrix(P::Poset)</code> returns <code>moebius_matrix(P.C)</code></p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L1165-L1179">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.coxeter_matrix"><a class="docstring-binding" href="#FinitePosets.coxeter_matrix"><code>FinitePosets.coxeter_matrix</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>coxeter_matrix(p)</code> the Coxeter matrix of the <code>Poset</code> or <code>CPoset</code>, defined as <code>-m*transpose(inv(m))</code> where <code>m</code> is the ζ or incidence matrix.</p><pre><code class="language-julia-repl hljs">julia&gt; coxeter_matrix(CPoset(:diamond,5))
+5×5 Matrix{Int64}:
+  0  0  0  0  -1
+ -1  0  1  1  -1
+ -1  1  0  1  -1
+ -1  1  1  0  -1
+ -2  1  1  1  -1</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L909-L921">source</a></div></details></article><article><details class="docstring" open="true"><summary id="Base.:+-Tuple{CPoset, CPoset}"><a class="docstring-binding" href="#Base.:+-Tuple{CPoset, CPoset}"><code>Base.:+</code></a> — <span class="docstring-category">Method</span></summary><div><p><code>P+Q</code> returns the sum of two <code>CPoset</code>s or of two <code>Poset</code>s.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset(:chain,2)+CPoset(:chain,3)
+1&lt;2
+3&lt;4&lt;5
+
+julia&gt; Poset(:chain,[1,2])+Poset(:chain,[:a,:b,:c])
+1&lt;2
+a&lt;b&lt;c</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L785-L796">source</a></div></details></article><article><details class="docstring" open="true"><summary id="Base.:*-Tuple{CPoset, CPoset}"><a class="docstring-binding" href="#Base.:*-Tuple{CPoset, CPoset}"><code>Base.:*</code></a> — <span class="docstring-category">Method</span></summary><div><p><code>P*Q</code> returns the product of two <code>CPoset</code>s or of two <code>Poset</code>s.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset(:chain,2)*CPoset(:chain,3)
+1&lt;2&lt;3&lt;6
+1&lt;4&lt;5&lt;6
+2&lt;5
+
+julia&gt; Poset(:chain,[1,2])*Poset(:chain,[:a,:b,:c])
+(1, :a)&lt;(2, :a)&lt;(1, :b)&lt;(2, :c)
+(1, :a)&lt;(2, :b)&lt;(1, :c)&lt;(2, :c)
+(2, :a)&lt;(1, :c)</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L817-L830">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.:⊕"><a class="docstring-binding" href="#FinitePosets.:⊕"><code>FinitePosets.:⊕</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>P⊕ Q</code> returns the ordinal sum of two <code>CPoset</code>s or of two <code>Poset</code>s.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset(:chain,2)⊕ CPoset(:chain,3)
+1&lt;2&lt;3&lt;4&lt;5
+
+julia&gt; Poset(:chain,[1,2])⊕ Poset(:chain,[:a,:b,:c])
+1&lt;2&lt;a&lt;b&lt;c</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L800-L809">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.:⊗"><a class="docstring-binding" href="#FinitePosets.:⊗"><code>FinitePosets.:⊗</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>P⊗ Q</code> returns the ordinal product of two <code>CPoset</code>s or of two <code>Poset</code>s.</p><pre><code class="language-julia-repl hljs">julia&gt; CPoset(:chain,2)⊗ CPoset(:chain,3)
+1&lt;3&lt;5&lt;2&lt;4&lt;6
+
+julia&gt; Poset(:chain,[1,2])⊗ Poset(:chain,[:a,:b,:c])
+(1, :a)&lt;(1, :b)&lt;(1, :c)&lt;(2, :a)&lt;(2, :b)&lt;(2, :c)</code></pre><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L883-L892">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.showpic"><a class="docstring-binding" href="#FinitePosets.showpic"><code>FinitePosets.showpic</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>showpic(p;opt...)</code> display a graphical representation of the Hasse diagram of  the <code>Poset</code> or <code>CPoset</code> using the  commands <code>dot</code> and <code>open</code>. If <code>p isa Poset</code> it is possible to give as keyword aguments a list of <code>IO</code> properties which will be forwarded to the <code>show_element</code> method of <code>p</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L855-L860">source</a></div></details></article><article><details class="docstring" open="true"><summary id="FinitePosets.dot"><a class="docstring-binding" href="#FinitePosets.dot"><code>FinitePosets.dot</code></a> — <span class="docstring-category">Function</span></summary><div><p><code>dot(p)</code> gives a rendering of the Hasse diagram of the <code>Poset</code> or <code>CPoset</code> in the graphical language <code>dot</code>.</p><a class="docs-sourcelink" target="_blank" href="https://github.com/jmichel7/FinitePosets.jl/blob/c861cfe9d29949ea4a8791a23e48fde9b0bdd04b/src/FinitePosets.jl#L837-L840">source</a></div></details></article></article><nav class="docs-footer"><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.16.0 on <span class="colophon-date" title="Thursday 20 November 2025 12:56">Thursday 20 November 2025</span>. Using Julia version 1.12.1.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
