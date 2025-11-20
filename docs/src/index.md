@@ -1,4 +1,8 @@
+```@meta
+CurrentModule = FinitePosets
+```
 # FinitePosets
+Documentation for [FinitePosets](https://github.com/jmichel7/FinitePosets.jl).
 ```@index
 Pages=["finiteposets.md"]
 ```

@@ -1,23 +1,24 @@
 """
-This  package deals with  finite posets. 
+This  package  deals  with  finite  posets.  It only depends on the package
+`Combinat`.
 
-There  are two types of  posets. A "canonical poset"  or `CPoset` is on the
-elements  `1:n`  where  `n=length(P)`.  A  `Poset`  is  on  a given list of
-elements  which can be of any type. A `Poset` internally contains a`CPoset`
-which  works on the indices  of the elements, which  is more efficient than
-working  with the elements themselves.  For efficiency, many functions work
-on  the internal `CPoset` by transforming  their input to indices and their
-output to elements.
+There are two types of posets. A "canonical poset" or [`CPoset`](@ref) is a
+poset  `p`  on  `1:n`  where  `n=length(p)`.  A  [`Poset`](@ref)  is  on an
+arbitrary  list  of  elements  of  any  type. A `Poset` internally contains
+a  `CPoset`  which  works  on  the  indices  of the elements, which is more
+efficient  than working with the  elements themselves. For efficiency, many
+functions  on posets use the internal  `CPoset` by transforming their input
+to indices (and their output to elements).
 
-A  `CPoset` `p` contains one of the following data:
+A  `CPoset` `p` on `1:n` contains one of the following data:
 
-  - `hasse(p)`:  a list representing  the Hasse diagram  of the poset: the `i`-th  entry is the list of elements which cover (are immediate  successors of) `i`, that  is the list of `j` such that `i<j` and there is no `k` such that `i<k<j`.
+  - [`hasse(p)`](@ref):  a list representing  the Hasse diagram  of the poset: the `i`-th  entry is the list of elements of `1:n` which cover (are immediate  successors of) `i`, that  is the list of `j` such that `i<j` and there is no `k` such that `i<k<j`.
 
-  - `incidence(p)`: a  boolean matrix  such that `incidence[i,j]==true` iff `i<=j`. This is sometimes called the ζ-matrix of the poset.
+  - [`incidence(p)`](@ref): the incidence matrix of the poset, a  boolean `n×n` matrix such that `incidence[i,j]==true` iff `i<=j`. This is sometimes called the ζ-matrix of the poset.
 
 Some  computations work better on the  incidence matrix, and some others on
 the  Hasse diagram.  If needed  for a  computation and  missing, one of the
-above  data is computed from the other. This may take some substantial time
+above  data is computed from the other.  This may take some noticeable time
 for large posets.
 
 There  are several ways of defining a  poset. One way is entering the Hasse
@@ -48,7 +49,7 @@ julia> linear_extension(p) # a total order compatible with p
  3
  4
 ```
-A `Poset` is constructed from a `CPoset` and a list of elements
+A `Poset` can be constructed from a `CPoset` and a list of elements
 
 ```julia-repl
 julia> P=Poset(p,[:a,:b,:c,:d])
@@ -57,7 +58,6 @@ a<b,c<d
 julia> P.C # the CPoset attached to P
 1<2,3<4
 ```
-
 A  convenient  constructor  for  `Poset`s  takes  a  function  representing
 `isless`  for the poset and  the list of elements  and constructs the poset
 from  the incidence matrix, computed by  applying the function to each pair
@@ -77,10 +77,10 @@ julia> P=Poset((x,y)->all(map(<=,x,y)),l)
 julia> eltype(P) # the type of the elements of P
 Tuple{Int64, Int64}
 
-julia> summary(P) # useful for big posets
+julia> summary(P) # useful for posets too big to display
 "Poset{Tuple{Int64, Int64}} of length 4"
 ```
-A  poset  can  also  be  constructed  from  an incidence matrix so the last
+A  `CPoset` can also  be constructed from  an incidence matrix  so the last
 example could also be entered as
 ```julia-repl
 julia> P=Poset(CPoset([all(map(<=,x,y)) for x in l, y in l]),l)
@@ -101,14 +101,14 @@ The above fancy printing applies only when printing at the REPL or in pluto
 or  Jupyter. The default printing  gives a form which  can be input back in
 Julia
 ```julia-rep1
-julia> print(P) 
+julia> print(P)  # by default prints the Hasse diagram
 Poset(CPoset([[2, 3], [4], [4], Int64[]]),[(1, 1), (2, 1), (1, 2), (2, 2)])
 ```
-A  poset can be specified  by a list of  tuples specifying order relations.
-The  transitive closure  of these  relations is  computed, resulting  in an
-incidence  matrix from which the poset  is constructed. The elements of the
-poset, if not specified separately, are all the elements that appear in the
-tuples.
+A  poset  can  also  be  specified  by  a  list  of tuples specifying order
+relations. The transitive closure of these relations is computed, resulting
+in an incidence matrix from which the poset is constructed. The elements of
+the poset, if not specified separately, are all the elements that appear in
+the tuples.
 ```julia-repl
 julia> Poset([(:a,:b),(:c,:d)])
 a<b
@@ -120,7 +120,7 @@ julia> CPoset([(1,3),(2,5)]) # the CPoset is on 1:maximum(entries)
 2<5
 ```
 To get the order relation `≤` or `<` of the poset `p` between elements
-`i` and `j` just call `≤(p,i,j)` or `<(p,i,j)`. 
+`i` and `j` just call `≤(p,i,j)` or `<(p,i,j)`.
 ```julia-repl
 julia> ≤(P,(1,1),(2,1))
 true
@@ -203,73 +203,74 @@ julia> P1*P1
 julia> P1⊗ P1 # the ordinal product
 (1, 1)<(1, 2)<(1, 3)<(2, 1)<(2, 2)<(2, 3)<(3, 1)<(3, 2)<(3, 3)
 ```
-Finally `showpic(p)` where `p` is a `CPoset` or a `Poset` gives a graphical
-display  of the  poset provided  you have  the command  `dot` of `graphviz`
-installed. It then uses the xdg "open" command to open the resulting `.png`
-file. This works on Linux and MacOs but I could not try it on Windows.
+Finally [`showpic`](@ref)`(p)` where `p` is a `CPoset` or a `Poset` gives a
+graphical  display  of  the  poset  provided  you have the command `dot` of
+`graphviz`  installed.  It  then  uses  the  xdg "open" command to open the
+resulting  `.png` file. This works on Linux and  MacOs but I did not try it
+on Windows.
 
 see the on-line help on
-`⊕,
-⊗, 
-+,
-*,
-chains,
-chainpoly,
-covering_chains,
-coxeter_matrix, 
-dual, 
-hasse, 
-height,
-incidence, 
-induced, 
-interval, 
-is_join_semilattice, 
-is_meet_semilattice, 
-linear_extension, 
-linear_extensions, 
-nlinear_extensions, 
-rand_linear_extension, 
-is_linear_extension, 
-maxima,
-maximal_chains, 
-antichains,
-minima,
-moebius, 
-moebius_matrix, 
-partition, 
-showpic,
-transitive_closure`
+[`⊕`](@ref),
+[`⊗`](@ref),
+[`+`](@ref),
+[`*`](@ref),
+[`chains`](@ref),
+[`chainpoly`](@ref),
+[`covering_chains`](@ref),
+[`coxeter_matrix`](@ref),
+[`dual`](@ref),
+[`hasse`](@ref),
+[`height`](@ref),
+[`incidence`](@ref),
+[`induced`](@ref),
+[`interval`](@ref),
+[`is_join_semilattice`](@ref),
+[`is_meet_semilattice`](@ref),
+[`linear_extension`](@ref),
+[`linear_extensions`](@ref),
+[`nlinear_extensions`](@ref),
+[`rand_linear_extension`](@ref),
+[`is_linear_extension`](@ref),
+[`maxima`](@ref),
+[`maximal_chains`](@ref),
+[`antichains`](@ref),
+[`minima`](@ref),
+[`moebius`](@ref),
+[`moebius_matrix`](@ref),
+[`partition`](@ref),
+[`showpic`](@ref),
+[`transitive_closure`](@ref)
 for more information
 """
-module FinitePosets 
+module FinitePosets
 # this module has only one dependency.
-using Combinat: Combinat, collectby, combinations, tally, partitions, dominates 
+using Combinat: Combinat, collectby, combinations, tally, partitions, dominates
 import Combinat: moebius
 export CPoset, Poset,
 ⊕,
-⊗, 
+⊗,
 chains,
 chainpoly,
 covering_chains,
-coxeter_matrix, 
-dual, 
-hasse, 
+coxeter_matrix,
+dual,
+hasse,
 height,
-incidence, 
-induced, 
-interval, 
-is_join_semilattice, 
-is_meet_semilattice, 
-linear_extension, 
-linear_extensions, 
-nlinear_extensions, 
-rand_linear_extension, 
-is_linear_extension, 
+incidence,
+induced,
+interval,
+is_join_semilattice,
+is_meet_semilattice,
+linear_extension,
+linear_extensions,
+nlinear_extensions,
+rand_linear_extension,
+is_linear_extension,
 maxima,
-maximal_chains, 
+maximal_chains,
 minima,
-moebius_matrix, 
-partition, 
+moebius_matrix,
+partition,
 ranking,
 showpic,
 transitive_closure,
@@ -367,7 +368,7 @@ struct Poset{T}<:AbstractPoset{T}
   prop::Dict{Symbol,Any}
 end
 
-Base.getproperty(o::Poset,s::Symbol)=hasfield(Poset,s) ? getfield(o,s) : 
+Base.getproperty(o::Poset,s::Symbol)=hasfield(Poset,s) ? getfield(o,s) :
          getfield(o,:prop)[s]
 Base.setproperty!(o::Poset,s::Symbol,v)=getfield(o,:prop)[s]=v
 Base.haskey(o::Poset,s::Symbol)=haskey(getfield(o,:prop),s)
@@ -399,7 +400,7 @@ is_join_semilattice(P::Poset)=is_join_semilattice(P.C)
 is_meet_semilattice(P::Poset)=is_meet_semilattice(P.C)
 linear_extension(P::Poset)=linear_extension(P.C)
 linear_extensions(P::Poset)=linear_extensions(P.C)
-nlinear_extensions(P::Poset)=nlinear_extensions(P.C) 
+nlinear_extensions(P::Poset)=nlinear_extensions(P.C)
 rand_linear_extension(P::Poset)=rand_linear_extension(P.C)
 moebius_matrix(P::Poset)=moebius_matrix(P.C)
 partition(P::Poset)=partition(P.C)
@@ -498,7 +499,7 @@ function Poset(covers::Vector{Tuple{T,T}})where T
   P=CPoset(map(x->map(i->findfirst(==(i),e),x),covers))
   Poset(P,e)
 end
-  
+
 """
   - `CPoset(:chain,n)`  a chain on `1:n`
   - `CPoset(:antichain,n)`  an antichain on `1:n`
@@ -548,7 +549,7 @@ function Base.show(io::IO,x::AbstractPoset)
     if x isa CPoset print(io,"CPoset(",s,")")
     else print(io,"Poset(",CPoset(x),",",x.elements,")")
     end
-    return 
+    return
   end
   if haskey(x,:name) println(io,x.name) end
   pp=partition(x)
@@ -562,7 +563,7 @@ function Base.show(io::IO,x::AbstractPoset)
   sep=get(io,:Symbol,false)
   TeX=get(io,:TeX,false)
   if sep==false sep=TeX ? "{<}" : "<" end
-  ch=map(x->join(labels[x],sep), covering_chains(p)) 
+  ch=map(x->join(labels[x],sep), covering_chains(p))
   if TeX print(io,join(map(x->"\$\$$x\$\$\n",ch)))
   else join(io,ch,"\n")
   end
@@ -649,7 +650,7 @@ end
 """
 `rand_linear_extension(P)`  where `P` is a `Poset` or a `CPoset` returns a
 random linear extension of `P`.
-""" 
+"""
 rand_linear_extension(P::AbstractPoset)=rand_linear_extension(incidence(P))
 
 function linear_extensions(m::Matrix{Bool},E=trues(size(m,1)),res=[Int.(E)],c=size(m,1))
@@ -692,7 +693,7 @@ number  is `>lim` (the default of 10^7 is attained in a few seconds).
 julia> nlinear_extensions(CPoset(:antichain,10))
 3628800
 ```
-""" 
+"""
 nlinear_extensions(P::AbstractPoset;lim=10^7)=nlinear_extensions(incidence(P);lim)
 
 """
@@ -737,10 +738,10 @@ julia> p=CPoset((i,j)->j%i==0,5)
 julia> hasse(p)
 5-element Vector{Vector{Int64}}:
  [2, 3, 5]
- [4]      
- []       
- []       
- []       
+ [4]
+ []
+ []
+ []
 ```
 `hasse(P::Poset)` returns `hasse(P.C)`.
 """
@@ -840,7 +841,7 @@ covers(P::CPoset)=[(i,j) for (i,s) in enumerate(hasse(P)) for j in s]
 function dot(P::AbstractPoset;opt...)
   if P isa CPoset q=string
   else  io=IOContext(stdout,:limit=>true,opt...)
-    q(i)=haskey(P,:show_element) ? 
+    q(i)=haskey(P,:show_element) ?
     sprint(P.show_element,P,i;context=io) :
     sprint(show,P.elements[i];context=io)
   end
@@ -1139,7 +1140,7 @@ function Combinat.moebius(P::CPoset,y::Integer=0)
   if !isempty(mu)
     mu[o[y]]=1
     I=incidence(P)
-    for i in y-1:-1:1 
+    for i in y-1:-1:1
       mu[o[i]]=0
       for j in i+1:y
         if I[o[i],o[j]]
@@ -1155,13 +1156,13 @@ Combinat.moebius(P::Poset,y=0)=moebius(P.C,y)
 # inverse of upper unitriangular matrix
 function invUnitUpperTriangular(b::Matrix)
   a=Int.(b)
-  for k in axes(b,1), i in k+1:size(b,1) 
+  for k in axes(b,1), i in k+1:size(b,1)
     a[k,i]=-b[k,i]-sum(j->b[j,i]*a[k,j],k+1:i-1;init=0)
   end
   a
 end
 
-"`moebius_matrix(P::CPoset)` 
+"`moebius_matrix(P::CPoset)`
 the  matrix  of  the  Moebius  function  `μ(x,y)`  (the inverse of the ζ or
 incidence matrix)
 ```julia-repl
@@ -1196,7 +1197,7 @@ julia> minima(p)
 2-element Vector{Int64}:
  1
  2
- 
+
 julia> minima(p,3:5)
 1-element Vector{Int64}:
  3
@@ -1223,7 +1224,7 @@ julia> maxima(p)
 2-element Vector{Int64}:
  4
  5
- 
+
 julia> maxima(p,1:3)
 1-element Vector{Int64}:
  3
@@ -1295,23 +1296,23 @@ julia> interval(P.C,>,1,<,4) # in terms of indices
 function interval(p::CPoset,f::Function,i)
   s=Symbol(f)
   m=incidence(p)
-  if s==:<=  
-    if i isa AbstractVector 
+  if s==:<=
+    if i isa AbstractVector
          [j for j in 1:length(p) if any(m[j,i])]
     else (1:length(p))[m[:,i]]
     end
-  elseif s==:< 
-    if i isa AbstractVector 
+  elseif s==:<
+    if i isa AbstractVector
          [j for j in 1:length(p) if any(m[j,i]) && !(j in i)]
     else [j for j in 1:length(p) if m[j,i] && i!=j]
     end
-  elseif s==:>= 
-    if i isa AbstractVector 
+  elseif s==:>=
+    if i isa AbstractVector
          [j for j in 1:length(p) if any(m[i,j])]
     else (1:length(p))[m[i,:]]
     end
-  elseif s==:> 
-    if i isa AbstractVector 
+  elseif s==:>
+    if i isa AbstractVector
          [j for j in 1:length(p) if any(m[i,j]) && !(j in i)]
     else [j for j in 1:length(p) if m[i,j] && i!=j]
     end
@@ -1346,13 +1347,13 @@ function maximal_chains(P::CPoset)
   get!(P,:maxchains)do
     p=hasse(P)
     function mc(o)local res, i, f
-      if isempty(o) return Vector{Int}[] 
+      if isempty(o) return Vector{Int}[]
       elseif length(o)==1 return [[o[1]]]
       end
       f=o[1]
       res=filter(x->!(x[1] in p[f]),mc(o[2:end]))
       if isempty(p[f]) return pushfirst!(res,[f]) end
-      for i in p[f] 
+      for i in p[f]
         append!(res,map(c->pushfirst!(c,f),
                         filter(x->x[1]==i,mc(o[findfirst(==(i),o):end]))))
       end
