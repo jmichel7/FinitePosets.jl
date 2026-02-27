@@ -360,7 +360,7 @@ Base.delete!(p::CPoset,s::Symbol)=delete!(p.prop,s)
 
 Base.length(p::CPoset)=haskey(p,:hasse) ? length(hasse(p)) : size(incidence(p),1)
 
-Base.eltype(p::AbstractPoset{T}) where T=T
+Base.eltype(::AbstractPoset{T}) where T=T
 
 struct Poset{T}<:AbstractPoset{T}
   C::CPoset
@@ -532,13 +532,13 @@ julia> Poset(:partitionsdominance,5)
 ```
 """
 Poset(::Val{:chain},v::AbstractVector)=Poset(CPoset(:chain,length(v)),v)
-CPoset(::Val{:antichain},n::Int)=CPoset([Int[] for i in 1:n])
+CPoset(::Val{:antichain},n::Int)=CPoset([Int[] for _ in 1:n])
 Poset(::Val{:antichain},v::AbstractVector)=Poset(CPoset(:antichain,length(v)),v)
 Poset(::Val{:powerset},n::Int)=Poset(issubset,combinations(1:n))
 Poset(::Val{:powerset},v::AbstractVector)=Poset(issubset,combinations(v))
 Poset(::Val{:partitionsdominance},n::Int)=dual(Poset(dominates,partitions(n)))
 function CPoset(::Val{:diamond},n::Int)
-  h=[[n] for i in 1:n]; h[n]=Int[]; h[1]=2:n-1
+  h=[[n] for _ in 1:n]; h[n]=Int[]; h[1]=2:n-1
   CPoset(h)
 end
 CPoset(::Val{:pentagon})=CPoset([[2,3],[5],[4],[5],Int[]])
@@ -671,12 +671,10 @@ end
 
 function nlinear_extensions(m::Matrix{Bool},E=trues(size(m,1)),c=size(m,1);lim=10^7)
   if c==1 return 1 end
-  first=true
   res=0
   for i in axes(m,1)
     if !E[i] continue end
     if count(j->E[j] && m[j,i],axes(m,1))!=1 continue end
-    first=false
     E[i]=false
     res+=nlinear_extensions(m,E,c-1)
     E[i]=true
@@ -721,7 +719,7 @@ linear_extensions(P::CPoset)=linear_extensions(incidence(P))
 `CPoset` `P`.
 """
 function is_linear_extension(P::AbstractPoset,l)
-  m=incidence(p)
+  m=incidence(P)
   all(i->all(j->!m[i,j] || findfirst(==(i),l)<=findfirst(==(j),l),axes(m,1)),axes(m,1))
 end
 
@@ -891,12 +889,11 @@ julia> Poset(:chain,[1,2])⊗ Poset(:chain,[:a,:b,:c])
 ```
 """
 function ⊗(P::CPoset,Q::CPoset)
-  a=covers(P)
-  b=covers(Q)
   res=Tuple{Int,Int}[]
   e=LinearIndices((length(P),length(Q)))
+  b=covers(Q)
   for i in 1:length(P)
-    for (j,k) in covers(Q) push!(res,(e[i,j],e[i,k])) end
+    for (j,k) in b push!(res,(e[i,j],e[i,k])) end
   end
   for (i,j) in covers(P)
     for k in 1:length(Q), l in 1:length(Q) push!(res,(e[i,k],e[j,l])) end
@@ -1031,11 +1028,12 @@ function induced(p::CPoset,ind::AbstractVector{<:Integer})
   else
     inc=incidence(p)
     if !isempty(inc)
-       inc=[i!=j && ind[i]==ind[j] ? false : inc[ind[i],ind[j]]
+       inc1=[i!=j && ind[i]==ind[j] ? false : inc[ind[i],ind[j]]
                for i in eachindex(ind), j in eachindex(ind)]
+    else inc1=inc
     end
-    res=CPoset(hasse(inc))
-    res.incidence=inc
+    res=CPoset(hasse(inc1))
+    res.incidence=inc1
   end
   res
 end
@@ -1346,7 +1344,7 @@ julia> maximal_chains(p.C)
 function maximal_chains(P::CPoset)
   get!(P,:maxchains)do
     p=hasse(P)
-    function mc(o)local res, i, f
+    function mc(o)local res, f # mc is captured and boxed (jetls)
       if isempty(o) return Vector{Int}[]
       elseif length(o)==1 return [[o[1]]]
       end
