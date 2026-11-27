@@ -194,11 +194,11 @@ julia> P⊕ P1 # the ordinal sum
 (1, 1)<(2, 1),(1, 2)<(2, 2)<1<2<3
 
 julia> P1*P1
-(1, 1)<(2, 1)<(3, 1)<(3, 2)<(3, 3)
-(1, 1)<(1, 2)<(2, 2)<(3, 2)
-(2, 1)<(2, 2)
-(1, 2)<(1, 3)<(2, 3)<(3, 3)
-(2, 2)<(2, 3)
+(1, 1)<(1, 2)<(1, 3)<(2, 3)<(3, 3)
+(1, 1)<(2, 1)<(2, 2)<(2, 3)
+(1, 2)<(2, 2)
+(2, 1)<(3, 1)<(3, 2)<(3, 3)
+(2, 2)<(3, 2)
 
 julia> P1⊗ P1 # the ordinal product
 (1, 1)<(1, 2)<(1, 3)<(2, 1)<(2, 2)<(2, 3)<(3, 1)<(3, 2)<(3, 3)
@@ -352,6 +352,10 @@ struct CPoset<:AbstractPoset{Int}
   prop::Dict{Symbol,Any}
 end
 
+function Base.:(==)(a::CPoset,b::CPoset)
+ (haskey(a,:hasse) && haskey(b,:hasse) && a.hasse==b.hasse)||
+ (haskey(a,:incidence) && haskey(b,:incidence) && a.incidence==b.incidence)
+end
 Base.getproperty(o::CPoset,s::Symbol)= s==:prop ? getfield(o,s) : o.prop[s]
 Base.setproperty!(o::CPoset,s::Symbol,v)=getfield(o,:prop)[s]=v
 Base.haskey(o::CPoset,s::Symbol)=haskey(getfield(o,:prop),s)
@@ -367,6 +371,8 @@ struct Poset{T}<:AbstractPoset{T}
   elements::Vector{T}
   prop::Dict{Symbol,Any}
 end
+
+Base.:(==)(a::Poset,b::Poset)=a.C==b.C && a.elements==b.elements
 
 Base.getproperty(o::Poset,s::Symbol)=hasfield(Poset,s) ? getfield(o,s) :
          getfield(o,:prop)[s]
@@ -474,8 +480,8 @@ julia> CPoset([(6,2),(5,1)])
 6<2
 ```
 """
-function CPoset(covers::Vector{Tuple{Int,Int}})
-  n=isempty(covers) ? 0 : maximum(maximum.(covers))
+function CPoset(covers::Vector{Tuple{Int,Int}};n=
+                  isempty(covers) ? 0 : maximum(maximum.(covers)))
   inc=zeros(Bool,n,n)
   for i in 1:n inc[i,i]=true end
   for (i,j) in covers inc[i,j]=true end
@@ -511,8 +517,10 @@ Poset(s::Symbol,arg...)=Poset(Val(s),arg...)
 CPoset(::Val{:chain},n::Int)=CPoset(push!(map(i->[i],2:n),Int[]))
 """
   - `Poset(:chain,e)`  a chain with elements `e`
+  - `Poset(:chain,n::Int)`  a chain on `1:n`
   - `Poset(:antichain,e)`  an antichain with elements `e`
-  - `Poset(:powerset,n::Integer)`  the powerset of the set `1:n` with inclusion
+  - `Poset(:antichain,n::Int)`  an antichain on `1:n`
+  - `Poset(:powerset,n::Integer)` the powerset of the set `1:n` with inclusion
 ```julia-repl
 julia> p=Poset(:powerset,3);p.show_element=(io,p,n)->join(io,p.elements[n]);
 
@@ -532,8 +540,10 @@ julia> Poset(:partitionsdominance,5)
 ```
 """
 Poset(::Val{:chain},v::AbstractVector)=Poset(CPoset(:chain,length(v)),v)
+Poset(::Val{:chain},n::Int)=Poset(:chain,1:n)
 CPoset(::Val{:antichain},n::Int)=CPoset([Int[] for _ in 1:n])
 Poset(::Val{:antichain},v::AbstractVector)=Poset(CPoset(:antichain,length(v)),v)
+Poset(::Val{:antichain},n::Int)=Poset(:antichain,1:n)
 Poset(::Val{:powerset},n::Int)=Poset(issubset,combinations(1:n))
 Poset(::Val{:powerset},v::AbstractVector)=Poset(issubset,combinations(v))
 Poset(::Val{:partitionsdominance},n::Int)=dual(Poset(dominates,partitions(n)))
@@ -626,12 +636,14 @@ function linear_extension(m::Matrix{Bool})
   res=Int[]
   t=trues(size(m,1))
   while length(res)<size(m,1)
+    old=length(res)
     for i in eachindex(t)
       if t[i] && count(j->m[i,j] && t[j],eachindex(t))==1
         t[i]=false
         pushfirst!(res,i)
       end
     end
+    if old==length(res) error("not a Poset") end
   end
   res
 end
@@ -720,6 +732,7 @@ linear_extensions(P::CPoset)=linear_extensions(incidence(P))
 """
 function is_linear_extension(P::AbstractPoset,l)
   m=incidence(P)
+  if length(l)!=length(P) return false end
   all(i->all(j->!m[i,j] || findfirst(==(i),l)<=findfirst(==(j),l),axes(m,1)),axes(m,1))
 end
 
@@ -821,14 +834,14 @@ julia> CPoset(:chain,2)*CPoset(:chain,3)
 2<5
 
 julia> Poset(:chain,[1,2])*Poset(:chain,[:a,:b,:c])
-(1, :a)<(2, :a)<(1, :b)<(2, :c)
-(1, :a)<(2, :b)<(1, :c)<(2, :c)
-(2, :a)<(1, :c)
+(1, :a)<(1, :b)<(1, :c)<(2, :c)
+(1, :a)<(2, :a)<(2, :b)<(2, :c)
+(1, :b)<(2, :b)
 ```
 """
 Base.:*(P::CPoset,Q::CPoset)=CPoset(kron(incidence(P),incidence(Q)))
 Base.:*(P::Poset,Q::Poset)=Poset(P.C*Q.C,
-                vec(collect(Iterators.product(P.elements,Q.elements))))
+                     [(x,y) for x in P.elements for y in Q.elements])
 
 covers(P::CPoset)=[(i,j) for (i,s) in enumerate(hasse(P)) for j in s]
 
@@ -898,7 +911,7 @@ function ⊗(P::CPoset,Q::CPoset)
   for (i,j) in covers(P)
     for k in 1:length(Q), l in 1:length(Q) push!(res,(e[i,k],e[j,l])) end
   end
-  CPoset(res)
+  CPoset(res;n=length(P)*length(Q))
 end
 ⊗(P::Poset,Q::Poset)=Poset(P.C⊗ Q.C,
               vec(collect(Iterators.product(P.elements,Q.elements))))
@@ -1038,15 +1051,25 @@ function induced(p::CPoset,ind::AbstractVector{<:Integer})
   res
 end
 
-index(p::Poset{T},x::T) where T=findfirst(==(x),p.elements)
-index(p::Poset{T},x::AbstractVector{<:T}) where T=Int.(indexin(x,p.elements))
+function index(p::Poset{T},x::T) where T
+  res=findfirst(==(x),p.elements)
+  if isnothing(res) error("$x is not an element of $p") end
+  res
+end
+function index(p::Poset{T},x::AbstractVector{<:T}) where T
+  res=indexin(x,p.elements)
+  if nothing in res
+    error(x[isnothing.(res)]," are not elemets of $p")
+  end
+  Int.(res)
+end
 
 function induced(p::Poset{T},S::AbstractVector{T})where T
   ind=index(p,S)
   Poset(induced(p.C,ind),p.elements[ind])
 end
 
-function checkl(ord::AbstractMatrix{Bool})
+function checkl(ord::AbstractMatrix{Bool};debug=false)
   subl=Set(Vector{Bool}[])
   n=size(ord,1)
   for i in 1:n, j in 1:i-1
@@ -1054,12 +1077,14 @@ function checkl(ord::AbstractMatrix{Bool})
       @views l=ord[i,:].&ord[j,:]
       if !(l in subl)
         if all(y->l!=(l.&y),eachrow(ord[l,:]))
-          for k in (1:n)[l]
-            ll=copy(ord[k,:])
-            ll[k]=false
-            l.&=.!ll
+          if debug
+            for k in (1:n)[l]
+              ll=copy(ord[k,:])
+              ll[k]=false
+              l.&=.!ll
+            end
+            println("# $i  &&  $j have bounds ", (1:n)[l])
           end
-          println("# $i  &&  $j have bounds ", (1:n)[l])
           return false
         end
         push!(subl, l)
@@ -1085,7 +1110,7 @@ julia> is_join_semilattice(p)
 false
 ```
 """
-is_join_semilattice(P::CPoset)=checkl(incidence(P))
+is_join_semilattice(P::CPoset;debug=false)=checkl(incidence(P);debug)
 
 """
 `is_meet_semilattice(P)` where `P` is a `Poset` or `CPoset`
@@ -1103,12 +1128,13 @@ julia> is_meet_semilattice(p)
 true
 ```
 """
-is_meet_semilattice(P::CPoset)=checkl(transpose(incidence(P)))
+is_meet_semilattice(P::CPoset;debug=false)=checkl(transpose(incidence(P));debug)
 
 """
-`moebius(P::CPoset,y=first(maxima(P)))`
+`moebius(P::CPoset[,y])`
 
 the vector of values `μ(x,y)` of the Moebius function of `P` for `x` varying.
+If `y` is omitted, the las element of a linear extension is chosen.
 Here is an example giving the ususal Moebius function on integers.
 ```julia-repl
 julia> p=CPoset((i,j)->i%j==0,8)
@@ -1149,7 +1175,14 @@ function Combinat.moebius(P::CPoset,y::Integer=0)
   end
   mu
 end
-Combinat.moebius(P::Poset,y=0)=moebius(P.C,y)
+
+"""
+`moebius(P::Poset,y)`
+
+the vector of values `μ(x,y)` of the Moebius function of `P` for `x` varying.
+"""
+Combinat.moebius(P::Poset,y)=moebius(P.C,index(P,y))
+Combinat.moebius(P::Poset)=moebius(P.C,0)
 
 # inverse of upper unitriangular matrix
 function invUnitUpperTriangular(b::Matrix)
@@ -1343,21 +1376,26 @@ julia> maximal_chains(p.C)
 """
 function maximal_chains(P::CPoset)
   get!(P,:maxchains)do
+    chainsdict=Dict{Int,Vector{Vector{Int}}}()
     p=hasse(P)
-    function mc(o)local res, f # mc is captured and boxed (jetls)
-      if isempty(o) return Vector{Int}[]
-      elseif length(o)==1 return [[o[1]]]
-      end
-      f=o[1]
-      res=filter(x->!(x[1] in p[f]),mc(o[2:end]))
-      if isempty(p[f]) return pushfirst!(res,[f]) end
-      for i in p[f]
-        append!(res,map(c->pushfirst!(c,f),
-                        filter(x->x[1]==i,mc(o[findfirst(==(i),o):end]))))
-      end
-      res
+    o=linear_extension(P)
+    if isempty(o) return [Int[]] end
+    function mc(n)local res, f # mc is captured and boxed (jetls)
+      get!(chainsdict,n)do
+        if n>length(o) return Vector{Int}[]
+        elseif n==length(o) return [[o[end]]]
+        end
+        f=o[n]
+        res=filter(x->!(x[1] in p[f]),mc(n+1))
+        if isempty(p[f]) return vcat([[f]],res) end
+        for i in p[f]
+          append!(res,map(c->vcat([f],c),
+             filter(x->x[1]==i,mc(n-1+findfirst(==(i),@view o[n:end])))))
+        end
+        res
+      end::Vector{Vector{Int}}
     end
-    mc(linear_extension(P))
+    mc(1)
   end::Vector{Vector{Int}}
 end
 
@@ -1399,6 +1437,7 @@ julia> chainpoly(Poset(:powerset,3))
 """
 function chainpoly(P::CPoset)
   l=tally(length.(chains(P)))
+  if isempty(l) return Int[] end
   v=fill(0,l[end][1]+1)
   for (l,m) in l v[l+1]=m end
   v

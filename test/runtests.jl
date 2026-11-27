@@ -4,11 +4,11 @@ function mytest(file::String,cmd::String,man::String)
   println(file," ",cmd)
   exec=repr(MIME("text/plain"),eval(Meta.parse(cmd)),context=:limit=>true)
   if endswith(cmd,";") return true end
-  exec=replace(exec,r"\s*$"m=>""); exec=replace(exec,r"\s*$"s=>"")
-  exec=replace(exec,r"^\s*"=>"")
+  exec=replace(exec,r"\s*$"m=>"",r"\s*$"s=>"",r"^\s*"=>"")
   if exec==man return true end
   inds=collect(eachindex(exec))
-  i=inds[findfirst(i->i<=lastindex(man) && exec[i]!=man[i],inds)]
+  i=findfirst(i->i<=lastindex(man) && exec[i]!=man[i],inds)
+  if i==nothing i=ncodeunits(man)+1 else i=inds[i] end
   print("exec=$(repr(exec[i:end]))\nmanl=$(repr(man[i:end]))\n")
   false
 end
@@ -45,7 +45,7 @@ end
 @test mytest("FinitePosets.jl","Q=CPoset(:chain,3)","1<2<3")
 @test mytest("FinitePosets.jl","P1=Poset(Q)","1<2<3")
 @test mytest("FinitePosets.jl","P⊕ P1","(1, 1)<(2, 1),(1, 2)<(2, 2)<1<2<3")
-@test mytest("FinitePosets.jl","P1*P1","(1, 1)<(2, 1)<(3, 1)<(3, 2)<(3, 3)\n(1, 1)<(1, 2)<(2, 2)<(3, 2)\n(2, 1)<(2, 2)\n(1, 2)<(1, 3)<(2, 3)<(3, 3)\n(2, 2)<(2, 3)")
+@test mytest("FinitePosets.jl","P1*P1","(1, 1)<(1, 2)<(1, 3)<(2, 3)<(3, 3)\n(1, 1)<(2, 1)<(2, 2)<(2, 3)\n(1, 2)<(2, 2)\n(2, 1)<(3, 1)<(3, 2)<(3, 3)\n(2, 2)<(3, 2)")
 @test mytest("FinitePosets.jl","P1⊗ P1","(1, 1)<(1, 2)<(1, 3)<(2, 1)<(2, 2)<(2, 3)<(3, 1)<(3, 2)<(3, 3)")
 @test mytest("FinitePosets.jl","m=[j-i in [0,1] for i in 1:5, j in 1:5]","5×5 Matrix{Bool}:\n 1  1  0  0  0\n 0  1  1  0  0\n 0  0  1  1  0\n 0  0  0  1  1\n 0  0  0  0  1")
 @test mytest("FinitePosets.jl","transitive_closure(m)","5×5 Matrix{Bool}:\n 1  1  1  1  1\n 0  1  1  1  1\n 0  0  1  1  1\n 0  0  0  1  1\n 0  0  0  0  1")
@@ -75,7 +75,7 @@ end
 @test mytest("FinitePosets.jl","CPoset(:chain,2)⊕ CPoset(:chain,3)","1<2<3<4<5")
 @test mytest("FinitePosets.jl","Poset(:chain,[1,2])⊕ Poset(:chain,[:a,:b,:c])","1<2<a<b<c")
 @test mytest("FinitePosets.jl","CPoset(:chain,2)*CPoset(:chain,3)","1<2<3<6\n1<4<5<6\n2<5")
-@test mytest("FinitePosets.jl","Poset(:chain,[1,2])*Poset(:chain,[:a,:b,:c])","(1, :a)<(2, :a)<(1, :b)<(2, :c)\n(1, :a)<(2, :b)<(1, :c)<(2, :c)\n(2, :a)<(1, :c)")
+@test mytest("FinitePosets.jl","Poset(:chain,[1,2])*Poset(:chain,[:a,:b,:c])","(1, :a)<(1, :b)<(1, :c)<(2, :c)\n(1, :a)<(2, :a)<(2, :b)<(2, :c)\n(1, :b)<(2, :b)")
 @test mytest("FinitePosets.jl","CPoset(:chain,2)⊗ CPoset(:chain,3)","1<3<5<2<4<6")
 @test mytest("FinitePosets.jl","Poset(:chain,[1,2])⊗ Poset(:chain,[:a,:b,:c])","(1, :a)<(1, :b)<(1, :c)<(2, :a)<(2, :b)<(2, :c)")
 @test mytest("FinitePosets.jl","coxeter_matrix(CPoset(:diamond,5))","5×5 Matrix{Int64}:\n  0  0  0  0  -1\n -1  0  1  1  -1\n -1  1  0  1  -1\n -1  1  1  0  -1\n -2  1  1  1  -1")
